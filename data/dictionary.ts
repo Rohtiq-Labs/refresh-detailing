@@ -6,7 +6,8 @@ const en = {
     description:
       "Luxury mobile interior and exterior car detailing and paint protection across Liverpool and Sydney.",
   },
-  brand: "refresh",
+  brand: "Refresh Detailing",
+  brandMark: "refresh",
   navigation: {
     services: "Services",
     showcase: "Showcase",
@@ -17,58 +18,46 @@ const en = {
     closeMenu: "Close menu",
   },
   hero: {
-    eyebrow: "Mobile Detailing — Liverpool & Sydney",
-    titleStart: "Premium Mobile Car Detailing,",
-    titleAccent: "Delivered",
-    titleEnd: "to You",
-    description:
-      "Luxury interior & exterior detailing, and paint protection — carried out by hand, at your home or office, across Liverpool and Sydney.",
-    capabilities: ["Luxury Interior", "Exterior", "Paint Protection"],
-    stats: [
-      { value: "500+", label: "Vehicles Detailed" },
-      { value: "4.9", label: "Average Rating" },
-      { value: "02", label: "Cities Served" },
+    ariaLabel: "Refresh Detailing showcase",
+    images: [
+      {
+        src: "/assets/img-01.jpg",
+        alt: "Premium detailed vehicle showcase one",
+      },
+      {
+        src: "/assets/img-02.jpg",
+        alt: "Premium detailed vehicle showcase two",
+      },
+      {
+        src: "/assets/img-03.jpg",
+        alt: "Premium detailed vehicle showcase three",
+      },
     ],
-    imageAlt: "Detailed black luxury vehicle in a dark studio",
-    scroll: "Scroll",
-  },
-  trust: {
-    stars: "★★★★★",
-    label: "Trusted by Vehicle Owners",
-    locations: ["Liverpool", "Sydney"],
   },
   services: {
+    eyebrow: "What We Offer",
     title: "Featured Services",
     description:
-      "Three disciplines, one standard. Every detail is carried out on-site, by hand, to a finish that holds.",
+      "Three disciplines. One standard. Finished by hand, on site.",
     explorePrefix: "Explore",
     items: [
       {
         number: "01",
         title: "Interior Detailing",
         description:
-          "Deep-extraction cleaning, leather conditioning and odour elimination — a full interior restoration performed inside your garage or driveway, panel by panel.",
-        image:
-          "https://images.unsplash.com/photo-1760161339261-56487b766a17?w=1200&q=80&auto=format&fit=crop",
-        imageAlt: "Quilted leather interior of a detailed luxury car",
+          "Deep extraction, leather care, and odour elimination — restored panel by panel.",
       },
       {
         number: "02",
         title: "Exterior Detail",
         description:
-          "Two-stage hand wash, iron decontamination, clay treatment and machine polish — restoring true paint depth and a mirror-grade finish.",
-        image:
-          "https://images.unsplash.com/photo-1714434087918-4b9abedef3c6?w=1200&q=80&auto=format&fit=crop",
-        imageAlt: "Close-up of a black car exterior after detailing",
+          "Hand wash, decontamination, and machine polish for true paint depth.",
       },
       {
         number: "03",
         title: "Paint Protection",
         description:
-          "Ceramic coatings and sealants engineered to shield your paintwork, deepen its gloss, and keep every wash easier for years to come.",
-        image:
-          "https://images.unsplash.com/photo-1714438064150-8f33340da669?w=1200&q=80&auto=format&fit=crop",
-        imageAlt: "Ceramic coated black car reflecting light",
+          "Ceramic coatings that deepen gloss and keep every wash effortless.",
       },
     ],
   },
@@ -77,28 +66,40 @@ const en = {
     title: "The Work Speaks in Reflections",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1611633235555-45e252fe48c8?w=700&q=80&auto=format&fit=crop",
-        alt: "Black and silver detailed alloy wheel",
+        src: "/assets/img-04.jpg",
+        alt: "Detailed vehicle finish showcase four",
       },
       {
-        src: "https://images.unsplash.com/photo-1728013215671-1d9126f9c49d?w=700&q=80&auto=format&fit=crop",
-        alt: "Luxury cars parked at night after detailing",
+        src: "/assets/img-05.jpg",
+        alt: "Detailed vehicle finish showcase five",
       },
       {
-        src: "https://images.unsplash.com/photo-1596923220081-3ed95f568a8f?w=700&q=80&auto=format&fit=crop",
-        alt: "Silver and black wheel close-up",
+        src: "/assets/img-06.jpg",
+        alt: "Detailed vehicle finish showcase six",
       },
       {
-        src: "https://images.unsplash.com/photo-1646527824309-b14b1cde6080?w=700&q=80&auto=format&fit=crop",
-        alt: "White luxury car freshly detailed in a garage",
+        src: "/assets/img-07.jpg",
+        alt: "Detailed vehicle finish showcase seven",
       },
       {
-        src: "https://images.unsplash.com/photo-1708576180322-8839d3d9fd1d?w=700&q=80&auto=format&fit=crop",
-        alt: "Close-up of a detailed tire",
+        src: "/assets/img-08.jpg",
+        alt: "Detailed vehicle finish showcase eight",
       },
       {
-        src: "https://images.unsplash.com/photo-1731741117701-3f4d978c8e91?w=700&q=80&auto=format&fit=crop",
-        alt: "Car parked in a dark garage after detailing",
+        src: "/assets/img-09.jpg",
+        alt: "Detailed vehicle finish showcase nine",
+      },
+      {
+        src: "/assets/img-10.jpg",
+        alt: "Detailed vehicle finish showcase ten",
+      },
+      {
+        src: "/assets/img-11.jpg",
+        alt: "Detailed vehicle finish showcase eleven",
+      },
+      {
+        src: "/assets/img-12.jpg",
+        alt: "Detailed vehicle finish showcase twelve",
       },
     ],
   },
@@ -145,6 +146,7 @@ const en = {
     },
     values: {
       phone: "+44 151 234 5678",
+      phoneHref: "tel:+441512345678",
       email: "hello@refreshdetailing.com",
       hours: "Mon – Sat, 8am – 6pm",
       area: "Liverpool & Sydney",
@@ -191,25 +193,48 @@ const ur = {
   },
   hero: {
     ...en.hero,
-    eyebrow: "موبائل ڈیٹیلنگ — لیورپول اور سڈنی",
-    titleStart: "پریمیم موبائل کار ڈیٹیلنگ،",
-    titleAccent: "آپ تک",
-    titleEnd: "پہنچائی گئی",
-    description:
-      "لگژری اندرونی و بیرونی ڈیٹیلنگ اور پینٹ پروٹیکشن — آپ کے گھر یا دفتر میں، لیورپول اور سڈنی بھر میں۔",
-    capabilities: ["لگژری اندرونی حصہ", "بیرونی حصہ", "پینٹ پروٹیکشن"],
-    scroll: "نیچے",
-  },
-  trust: {
-    ...en.trust,
-    label: "گاڑیوں کے مالکان کا بھروسا",
+    ariaLabel: "ریفریش ڈیٹیلنگ شوکیس",
+    images: [
+      {
+        src: "/assets/img-01.jpg",
+        alt: "پریمیم ڈیٹیل شدہ گاڑی شوکیس ایک",
+      },
+      {
+        src: "/assets/img-02.jpg",
+        alt: "پریمیم ڈیٹیل شدہ گاڑی شوکیس دو",
+      },
+      {
+        src: "/assets/img-03.jpg",
+        alt: "پریمیم ڈیٹیل شدہ گاڑی شوکیس تین",
+      },
+    ],
   },
   services: {
     ...en.services,
+    eyebrow: "ہماری خدمات",
     title: "نمایاں خدمات",
-    description:
-      "تین مہارتیں، ایک معیار۔ ہر ڈیٹیل موقع پر، ہاتھ سے اور دیرپا تکمیل کے ساتھ کی جاتی ہے۔",
+    description: "تین مہارتیں۔ ایک معیار۔ موقع پر، ہاتھ سے مکمل۔",
     explorePrefix: "مزید دیکھیں",
+    items: [
+      {
+        number: "01",
+        title: "اندرونی ڈیٹیلنگ",
+        description:
+          "گہری صفائی، چمڑے کی دیکھ بھال، اور بدبو ختم کرنا — پینل بہ پینل بحالی۔",
+      },
+      {
+        number: "02",
+        title: "بیرونی ڈیٹیل",
+        description:
+          "ہاتھ سے واش، ڈی کنٹیمینیشن، اور مشین پالش سے حقیقی پینٹ کی گہرائی۔",
+      },
+      {
+        number: "03",
+        title: "پینٹ پروٹیکشن",
+        description:
+          "سیرامک کوٹنگز جو چمک بڑھائیں اور ہر واش آسان بنائیں۔",
+      },
+    ],
   },
   showcase: {
     ...en.showcase,

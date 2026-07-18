@@ -1,17 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { dictionaries } from "@/data/dictionary";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1755288348835-dc6c29852299?w=1400&q=80&auto=format&fit=crop";
 const AREA_IMAGE =
   "https://images.unsplash.com/photo-1731741117701-3f4d978c8e91?w=900&q=80&auto=format&fit=crop";
 const BOOKING_IMAGE =
   "https://images.unsplash.com/photo-1714434087918-4b9abedef3c6?w=1800&q=80&auto=format&fit=crop";
 const SECTION_IDS = ["services", "showcase", "area", "contact"] as const;
+const HERO_SLIDE_INTERVAL_MS = 900;
 
 const HomePage = (): React.ReactElement => {
   const copy = dictionaries.en;
@@ -20,8 +19,7 @@ const HomePage = (): React.ReactElement => {
   const [activeSection, setActiveSection] = useState("");
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [timelineIndex, setTimelineIndex] = useState(0);
-  const [heroLoaded, setHeroLoaded] = useState(false);
-  const heroImageRef = useRef<HTMLImageElement>(null);
+  const [heroIndex, setHeroIndex] = useState(0);
 
   const navigation = [
     { href: "#services", label: copy.navigation.services, id: "services" },
@@ -88,24 +86,20 @@ const HomePage = (): React.ReactElement => {
         (current) => (current + 1) % copy.testimonials.items.length,
       );
     }, 7000);
+    const heroTimer = window.setInterval(() => {
+      setHeroIndex((current) => (current + 1) % copy.hero.images.length);
+    }, HERO_SLIDE_INTERVAL_MS);
 
     return () => {
       window.clearInterval(timelineTimer);
       window.clearInterval(testimonialTimer);
+      window.clearInterval(heroTimer);
     };
-  }, [copy.area.steps.length, copy.testimonials.items.length]);
-
-  const handleHeroPointerMove = (
-    event: React.PointerEvent<HTMLElement>,
-  ): void => {
-    if (!heroImageRef.current || event.pointerType === "touch") {
-      return;
-    }
-
-    const x = (event.clientX / window.innerWidth - 0.5) * 14;
-    const y = (event.clientY / window.innerHeight - 0.5) * 14;
-    heroImageRef.current.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px) scale(1.02)`;
-  };
+  }, [
+    copy.area.steps.length,
+    copy.hero.images.length,
+    copy.testimonials.items.length,
+  ]);
 
   const changeTestimonial = (direction: number): void => {
     setTestimonialIndex((current) => {
@@ -124,7 +118,6 @@ const HomePage = (): React.ReactElement => {
       >
         <a href="#top" className="logo" onClick={closeMenu}>
           {copy.brand}
-          <em>.</em>
         </a>
         <div className="nav-links">
           <nav aria-label={copy.navigation.menu}>
@@ -142,7 +135,7 @@ const HomePage = (): React.ReactElement => {
               ))}
             </ul>
           </nav>
-          <a href="#booking" className="btn nav-book">
+          <a href={copy.contact.values.phoneHref} className="btn nav-book">
             <span>{copy.navigation.book}</span>
           </a>
         </div>
@@ -163,104 +156,57 @@ const HomePage = (): React.ReactElement => {
 
       <main id="top">
         <section
-          className={`hero ${heroLoaded ? "loaded" : ""}`}
+          className="hero"
           id="hero"
-          onPointerMove={handleHeroPointerMove}
+          aria-label={copy.hero.ariaLabel}
         >
-          <div className="hero-grid">
-            <div className="hero-copy reveal is-visible">
-              <span className="eyebrow">{copy.hero.eyebrow}</span>
-              <h1>
-                {copy.hero.titleStart}{" "}
-                <span className="accent">{copy.hero.titleAccent}</span>{" "}
-                {copy.hero.titleEnd}
-              </h1>
-              <p className="hero-sub">{copy.hero.description}</p>
-              <div className="hero-caps">
-                {copy.hero.capabilities.map((capability) => (
-                  <div key={capability}>{capability}</div>
-                ))}
-              </div>
-              <div className="hero-cta">
-                <a href="#booking" className="btn">
-                  <span>{copy.navigation.book}</span>
-                </a>
-              </div>
-            </div>
-            <div className="hero-visual reveal is-visible reveal-delay-2">
-              <div className="glow" />
-              <div className="frame">
+          <div className="hero-slideshow">
+            {copy.hero.images.map((image, index) => (
+              <div
+                className={`hero-slide ${heroIndex === index ? "is-active" : ""}`}
+                key={image.src}
+              >
                 <Image
-                  ref={heroImageRef}
-                  src={HERO_IMAGE}
-                  alt={copy.hero.imageAlt}
+                  src={image.src}
+                  alt={image.alt}
                   fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 57vw"
-                  onLoad={() => setHeroLoaded(true)}
+                  priority={index === 0}
+                  sizes="100vw"
+                  style={{ objectFit: "cover", objectPosition: "center" }}
                 />
               </div>
-              <div className="hero-stats">
-                {copy.hero.stats.map((stat) => (
-                  <div className="stat" key={stat.label}>
-                    <b>{stat.value}</b>
-                    <small>{stat.label}</small>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="scroll-cue" aria-hidden="true">
-            <div className="line" />
-            <span>{copy.hero.scroll}</span>
+            ))}
           </div>
         </section>
 
-        <div className="trust">
-          <span className="stars" aria-hidden="true">
-            {copy.trust.stars}
-          </span>
-          <span>{copy.trust.label}</span>
-          {copy.trust.locations.map((location) => (
-            <span className="trust-location" key={location}>
-              <span className="divider-dot" aria-hidden="true">
-                •
-              </span>
-              <span>{location}</span>
-            </span>
-          ))}
-        </div>
-
         <section className="services" id="services">
-          <div className="services-head reveal">
-            <h2>{copy.services.title}</h2>
-            <p>{copy.services.description}</p>
-          </div>
+          <div className="services-inner">
+            <div className="services-head reveal">
+              <span className="eyebrow">{copy.services.eyebrow}</span>
+              <h2>{copy.services.title}</h2>
+              <p>{copy.services.description}</p>
+            </div>
 
-          {copy.services.items.map((service, index) => (
-            <article
-              className={`service-row reveal ${index % 2 === 1 ? "flip" : ""}`}
-              key={service.number}
-            >
-              <div className="service-media">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                />
-              </div>
-              <div className="service-copy">
-                <div className="service-num">{service.number}</div>
-                <h3>{service.title}</h3>
-                <div className="thread" />
-                <p>{service.description}</p>
-                <a href="#contact" className="link-arrow">
-                  {copy.services.explorePrefix} {service.title} →
-                </a>
-              </div>
-            </article>
-          ))}
+            <div className="services-index">
+              {copy.services.items.map((service) => (
+                <article className="service-item reveal" key={service.number}>
+                  <span className="service-num" aria-hidden="true">
+                    {service.number}
+                  </span>
+                  <div className="service-body">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
+                  <a href="#contact" className="service-link">
+                    <span>
+                      {copy.services.explorePrefix} {service.title}
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="showcase" id="showcase">
@@ -370,7 +316,7 @@ const HomePage = (): React.ReactElement => {
                 <div className="row">
                   <dt>{copy.contact.labels.phone}</dt>
                   <dd>
-                    <a href="tel:+441512345678">
+                    <a href={copy.contact.values.phoneHref}>
                       {copy.contact.values.phone}
                     </a>
                   </dd>
@@ -444,10 +390,7 @@ const HomePage = (): React.ReactElement => {
               <br />
               {copy.booking.titleEnd}
             </h2>
-            <a
-              href={`mailto:${copy.contact.values.email}`}
-              className="btn"
-            >
+            <a href={copy.contact.values.phoneHref} className="btn">
               <span>{copy.navigation.book}</span>
             </a>
             <div className="booking-foot">{copy.booking.foot}</div>
@@ -457,12 +400,11 @@ const HomePage = (): React.ReactElement => {
 
       <footer>
         <div className="footer-watermark" aria-hidden="true">
-          {copy.brand}
+          {copy.brandMark}
         </div>
         <div className="footer-top">
           <a href="#top" className="logo">
             {copy.brand}
-            <em>.</em>
           </a>
           <div className="footer-nav">
             {navigation.map((item) => (
@@ -479,7 +421,7 @@ const HomePage = (): React.ReactElement => {
               {copy.contact.values.email}
             </a>
             <br />
-            <a href="tel:+441512345678">{copy.contact.values.phone}</a>
+            <a href={copy.contact.values.phoneHref}>{copy.contact.values.phone}</a>
           </div>
           <div className="col">
             <span>{copy.footer.serviceArea}</span>
@@ -487,13 +429,56 @@ const HomePage = (): React.ReactElement => {
           </div>
           <div className="footer-social">
             <a href="#" aria-label={copy.footer.socialLabels.instagram}>
-              IG
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  ry="5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4.2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+              </svg>
             </a>
             <a href="#" aria-label={copy.footer.socialLabels.facebook}>
-              FB
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M14.5 9.5H16V7h-1.6c-1.9 0-3.15 1.1-3.15 3.1V12H9.5v2.5h1.75V21h2.7v-6.5H16.2L16.6 12h-2.35v-1.55c0-.55.2-.95.7-.95Z"
+                />
+              </svg>
             </a>
             <a href="#" aria-label={copy.footer.socialLabels.tiktok}>
-              TT
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M14.8 4c.35 1.95 1.55 3.35 3.45 3.7v2.35c-1.2-.05-2.3-.4-3.25-1.05v5.3c0 3.2-2.15 5.45-5.35 5.45S4.3 17.5 4.3 14.3c0-3.05 2.15-5.3 5.15-5.45v2.45c-1.45.15-2.45 1.2-2.45 2.95 0 1.85 1.15 3.05 2.95 3.05s2.9-1.2 2.9-3.15V4h1.95Z"
+                />
+              </svg>
             </a>
           </div>
         </div>
